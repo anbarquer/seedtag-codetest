@@ -221,5 +221,5 @@ fabric.properties
 
 # Local History for Visual Studio Code
 .history/
-
+.idea
 # End of https://mrkandreev.name/snippets/gitignore-generator/#Python,PyCharm+all,VisualStudioCode
