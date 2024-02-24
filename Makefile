@@ -72,6 +72,6 @@ docker-build: ## Build Docker image
 	@$(DOCKER) build -t seedtag_codetest .
 
 docker-run: ## Run Docker image
-	@$(DOCKER) run -p 5000:5000 -t seedtag_codetest
+	@$(DOCKER) run -p 8888:8888 -t seedtag_codetest
 
 

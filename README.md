@@ -67,9 +67,9 @@ Good luck, **may the Force be with you**.
 ## Contents
 
 * [Prerequisites](#prerequisites)
+* [Deployment](#deployment)
 * [Local development](#local-development)
 * [CLI commands](#cli-commands)
-* [Credits](#credits)
 * [Swagger UI](#swagger-ui)
 * [Code style](#code-style)
 * [License](#license)
@@ -117,6 +117,63 @@ sudo [more info](https://docs.docker.com/engine/install/linux-postinstall/).
 
 Learn how to install and configure ``kubectl`` with [this guide](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/)
 
+## Deployment
+
+### K8s files
+
+```plaintext
+kubernetes/
+├── dev
+│    ├── autoscaler.yml
+│    ├── deployment.yml
+│    ├── namespace.yml
+│    └── service.yml
+└── prod
+    ├── autoscaler.yml
+    ├── deployment.yml
+    ├── namespace.yml
+    └── service.yml
+
+```
+**IMPORTANT**: In order to deploy this service you must create the namespace before. The required namespace config is defined in the ``namespace.yml`` files in each env folder.
+
+### Manual
+
+First, make sure you're in the correct cluster with this command:
+
+```bash
+kubectl config current-context
+```
+
+**IMPORTANT**: Use this command before applying any manifest because you may be deploying in the wrong cluster
+
+You can deploy this service following these steps one by one. The files are duplicated for each environment ``dev/prod``
+
+- API:
+  - Deployment: ``kubectl apply -f kubernetes/<env>/deployment.yml``
+  - Service: ``kubectl apply -f kubernetes/<env>/service.yml``
+  - HPA: ``kubectl apply -f kubernetes/<env>/autoscaler.yml``
+- Common:
+  - Namespace: ``kubectl apply -f kubernetes/<env>/namespace.yml``
+
+* ``env=<dev/prod>``
+
+You can apply all of them with this command, but it can be error-prone:
+
+```bash
+for file in `find kubernetes/<env> -type f -name "*.yml"`; do kubectl apply -f $file; done
+```
+
+* ``env=<dev/prod>``
+
+Then, restart the deployments with this command:
+
+```bash
+kubectl rollout restart deployment `grep -rnw 'kubernetes/<env>' -e 'deployment$' | grep deployment.yml | cut -d ":" -f 4 | sort -u` -n <namespace>
+```
+
+* ``namespace=<dev/prod>``
+
 ## Local development
 
 ### Makefile
@@ -137,12 +194,42 @@ There is a ``Makefile`` with the following recipes that may help in your local d
 * docker-run                     Run Docker image for the API service
 ```
 
-## Credits
+### Local environment setup
 
-This package was highly inspired in **Cookiecutter** project template.
+If you have installed ``pyenv``, you can install a new interpreter with this:
 
-* [Cookiecutter](https://github.com/audreyr/cookiecutter)
-* **seedtag_codetest** - [Send mail](mailto:anbarquer@gmail.com)
+```bash
+pyenv global 3.11
+```
+
+If everything goes well, then you can create a virtualenv in your root project folder:
+
+```bash
+python3 -m venv env
+```
+
+Activate it and install the required dependencies:
+
+```bash
+. env/bin/activate
+python3 -m pip install --upgrade pip poetry
+python3 -m poetry install --no-root
+```
+
+Then you can test your local environment setup with some ``make`` recipes like this:
+
+```bash
+make test
+```
+
+Or this:
+
+```bash
+make coverage
+```
+
+If there is no error then you're ready to go.
+
 
 ## Swagger UI
 

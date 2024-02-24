@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: seedtag-codetest-api-deployment
+  namespace: prod
+spec:
+  selector:
+    matchLabels:
+      app: seedtag-codetest-api
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: seedtag-codetest-api
+    spec:
+      containers:
+        - name: seedtag-codetest
+          image: "seedtag-codetest:0.0.0"
+          command: [ "uvicorn" ]
+          args: [ "app.main:app", "--log-level", "debug", "--port", "8888", "--host", "0.0.0.0", "--workers", "1" ]
+          ports:
+            - name: http
+              containerPort: 8888
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: "70m"
+              memory: "50Mi"
+          env:
+            - name: LOG_LEVEL
+              value: "INFO"
+            - name: PROJECT_NAME
+              value: "seedtag_codetest"
+            - name: API_PREFIX
+              value: "/api/v1"
+            - name: API_PORT
+              value: "8888"
+            - name: OPENAPI_URL
+              value: ""
+            - name: BACKEND_CORS_ORIGINS
+              value: '["*"]'

@@ -1,7 +1,6 @@
 #!/bin/bash
 
-API_ENDPOINT="http://localhost:8888"
-
+API_ENDPOINT="http://localhost:8888/api/v1"
 (
     cd $(dirname $0)
 
@@ -23,7 +22,7 @@ API_ENDPOINT="http://localhost:8888"
                 -H "Content-Type: application/json" \
                 -X POST \
                 -d "$INPUT" \
-                "$API_ENDPOINT/radar"
+                "$API_ENDPOINT/radar/"
             )
 
             if [ "$EXPECTED" == "$OUTPUT" ]

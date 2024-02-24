@@ -2,8 +2,9 @@
 
 import os
 from ast import literal_eval
-from pydantic import BaseSettings, AnyHttpUrl, validator, BaseModel
 from typing import Union
+
+from pydantic import BaseSettings, AnyHttpUrl, validator, BaseModel
 
 
 class Settings(BaseSettings):
@@ -13,7 +14,7 @@ class Settings(BaseSettings):
     OPENAPI_URL: str = os.environ.get('OPENAPI_URL', '/openapi.json')
     BACKEND_CORS_ORIGINS: list[Union[AnyHttpUrl | str]] = literal_eval(os.environ.get('BACKEND_CORS_ORIGINS', '["*"]'))
     HEALTH_CHECK_ENDPOINT: str = os.environ.get('HEALTH_CHECK_ENDPOINT', '/health-check/')
-
+    MAX_DISTANCE: int = int(os.environ.get('MAX_DISTANCE', '100'))
 
     @validator(
         'BACKEND_CORS_ORIGINS',
@@ -53,13 +54,6 @@ class LogConfig(BaseModel):
             'formatter': 'default',
             'class': 'logging.StreamHandler',
             'stream': 'ext://sys.stderr',
-        },
-        'logfile': {
-            'formatter': 'default',
-            'class': 'logging.FileHandler',
-            'filename': f'../{LOGGER_NAME}.log',
-            'mode': 'a+',
-            'delay': True,
         },
     }
     loggers: dict = {

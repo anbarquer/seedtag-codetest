@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: seedtag-codetest-api-service
+  namespace: dev
+spec:
+  selector:
+    app: seedtag-codetest-api
+  type: NodePort
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8888
