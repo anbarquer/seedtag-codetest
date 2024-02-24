@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "Seedtag codetest"
-version = "0.0.0"
+version = "1.0.0"
 description = "Seedtag - Backend Engineer (Performance Adtech) codetest"
 authors = ["anbarquer <anbarquer@gmail.com>"]
 readme = "README.md"

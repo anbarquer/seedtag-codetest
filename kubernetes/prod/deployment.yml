@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: seedtag-codetest
-          image: "seedtag-codetest:0.0.0"
+          image: "seedtag-codetest:1.0.0"
           command: [ "uvicorn" ]
           args: [ "app.main:app", "--log-level", "debug", "--port", "8888", "--host", "0.0.0.0", "--workers", "1" ]
           ports:
