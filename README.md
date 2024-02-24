@@ -69,7 +69,6 @@ Good luck, **may the Force be with you**.
 * [Prerequisites](#prerequisites)
 * [Deployment](#deployment)
 * [Local development](#local-development)
-* [CLI commands](#cli-commands)
 * [Swagger UI](#swagger-ui)
 * [Code style](#code-style)
 * [License](#license)
